@@ -21,7 +21,7 @@ run = ["yes | shelly upgrade all --no-confirm"]
 [tasks.dotfiles-backup]
 description = "backup dotfiles"
 run = [
-  "echo 'backing up dotfiles...' && cd ~/.local/share/chezmoi && mise run backup",
+  "echo 'backing up dotfiles...' && cd ~/.dotfiles && mise run backup",
 ]
 
 [tasks.fan-control]
@@ -135,7 +135,7 @@ alias = "crontab"
 description = "Edit crontab with micro"
 run = "EDITOR=micro crontab -e"
 
-[tasks.chezmoi-open]
-alias = "chezmoi"
-description = "open chezmoi source directory in VSCode"
-run = ["code $(chezmoi source-path)"]
+[tasks.dotfiles-open]
+alias = "dotfiles"
+description = "open dotfiles directory in VSCode"
+run = ["code ~/.dotfiles"]

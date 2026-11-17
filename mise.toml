@@ -1,5 +1,11 @@
 [settings]
 quiet = true
+dotfiles.root = "~/.dotfiles"
+
+[dotfile_groups.home]
+root = "home"
+target = "~"
+mode = "symlink-each"
 
 [env]
 BACKUP_DIR = "backups"
@@ -118,8 +124,8 @@ description = "Refresh CachyOS mirror ranking before package operations"
 run = ["sudo cachyos-rate-mirrors"]
 
 [tasks."restore:dotfiles"]
-description = "Apply chezmoi-managed dotfiles"
-run = ["command -v chezmoi >/dev/null", "chezmoi apply -v"]
+description = "Apply mise-managed dotfiles"
+run = ["mise dot apply -f -y"]
 
 [tasks."restore:packages"]
 description = "Restore system, AUR, and Flatpak packages via Shelly, then debloat CachyOS"
@@ -225,7 +231,7 @@ run = [
   "mise run backup:packages",
   "mise run backup:wallpapers",
   "mise run backup:cron",
-  "mise run backup:chezmoi",
+  "mise run backup:dotfiles",
 ]
 
 [tasks."backup:clean"]
@@ -266,16 +272,10 @@ run = [
   "if command -v crontab >/dev/null 2>&1; then crontab -l > $BACKUP_DIR/cron/cron || echo '# No crontab for this user' > $BACKUP_DIR/cron/cron; else echo '# crontab command not found on this system.' > $BACKUP_DIR/cron/cron; fi",
 ]
 
-[tasks."backup:chezmoi"]
-description = "backup chezmoi-managed dotfiles"
+[tasks."backup:dotfiles"]
+description = "Backup mise-managed dotfiles"
 run = [
-  # re-add files that change outside of chezmoi (like bookmarks) to update the source state
-  "chezmoi add '~/.var/app/org.freedownloadmanager.Manager/data/Softdeluxe/Free Download Manager/settings.ini'",
-  "chezmoi add '~/.config/heroic/config.json'",
-
-  # apply manually made changes to source state and push to remote
-  "chezmoi apply -v",
   "git add .",
-  "git diff --cached --quiet || git commit -m \"chezmoi - update $(date '+%B %e, %Y %I:%M %p')\"",
+  "git diff --cached --quiet || git commit -m \"dotfiles - update $(date '+%B %e, %Y %I:%M %p')\"",
   "git push",
 ]

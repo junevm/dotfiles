@@ -2,8 +2,9 @@
 set -Eeuo pipefail
 
 DOTFILES_REPO_URL="${DOTFILES_REPO_URL:-https://github.com/junevm/dotfiles.git}"
+DOTFILES_DIR="${DOTFILES_DIR:-${HOME}/.dotfiles}"
 LOCAL_BIN_DIR="${HOME}/.local/bin"
-STATE_DIR="${HOME}/.local/state/chezmoi-bootstrap"
+STATE_DIR="${HOME}/.local/state/dotfiles-bootstrap"
 CHECKPOINT_FILE="${STATE_DIR}/checkpoints"
 LOG_FILE="${STATE_DIR}/bootstrap.log"
 
@@ -109,23 +110,15 @@ ensure_base_packages() {
     die "Unsupported package manager: ${PKG_MANAGER}"
 }
 
-install_chezmoi() {
-    if ! command -v chezmoi >/dev/null 2>&1; then
-        sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "${LOCAL_BIN_DIR}"
-    fi
-}
-
-init_chezmoi_repo() {
-    local chezmoi_bin
-    chezmoi_bin="$(command -v chezmoi || true)"
-    [[ -n "${chezmoi_bin}" ]] || chezmoi_bin="${LOCAL_BIN_DIR}/chezmoi"
-    [[ -x "${chezmoi_bin}" ]] || die "chezmoi binary not found"
-    "${chezmoi_bin}" init --depth=1 "${DOTFILES_REPO_URL}"
-}
-
 install_mise() {
     if ! command -v mise >/dev/null 2>&1; then
         curl -fsSL https://mise.run | MISE_INSTALL_PATH="${LOCAL_BIN_DIR}/mise" sh
+    fi
+}
+
+clone_dotfiles_repo() {
+    if [[ ! -d "${DOTFILES_DIR}/.git" ]]; then
+        git clone --depth=1 "${DOTFILES_REPO_URL}" "${DOTFILES_DIR}"
     fi
 }
 
@@ -137,7 +130,7 @@ run_restore() {
 
     export PATH="${LOCAL_BIN_DIR}:${PATH}"
 
-    cd "${HOME}/.local/share/chezmoi"
+    cd "${DOTFILES_DIR}"
     "${mise_bin}" trust
     "${mise_bin}" run restore
 }
@@ -148,9 +141,8 @@ main() {
     run_step "preflight-sudo" ensure_sudo
     run_step "preflight-package-manager" detect_package_manager
     run_step "base-packages" ensure_base_packages
-    run_step "install-chezmoi" install_chezmoi
-    run_step "init-chezmoi" init_chezmoi_repo
     run_step "install-mise" install_mise
+    run_step "clone-dotfiles" clone_dotfiles_repo
     run_step "run-restore" run_restore
     log "Bootstrap complete. Reboot to apply all changes."
 }

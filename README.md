@@ -1,6 +1,6 @@
 # Dotfiles
 
-Desktop setup managed with [chezmoi](https://www.chezmoi.io/).
+Desktop setup managed with [mise](https://mise.jdx.dev/).
 
 ## Quick start
 
@@ -15,7 +15,7 @@ sh -c "$(curl -fsSL https://github.com/junevm/dotfiles/raw/refs/heads/main/boots
 ## Daily use
 
 ```bash
-cd ~/.local/share/chezmoi && mise run backup
+cd ~/.dotfiles && mise run backup
 ```
 
 ## Notes
