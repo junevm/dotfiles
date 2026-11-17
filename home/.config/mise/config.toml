@@ -25,6 +25,13 @@ run = [
   "echo 'backing up dotfiles...' && cd ~/.dotfiles && mise run backup",
 ]
 
+[tasks."restore:dotfiles"]
+alias = "restore"
+description = "Restore system settings and dotfiles from backup"
+run = [
+  "echo 'restoring system and dotfiles...' && cd ~/.dotfiles && mise run restore",
+]
+
 [tasks.fan-control]
 alias = "fan"
 description = "Control fan speed with msifancontrol"
