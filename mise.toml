@@ -231,7 +231,7 @@ run = [
   "mise run backup:packages",
   "mise run backup:wallpapers",
   "mise run backup:cron",
-  "mise run backup:dotfiles",
+  "mise run backup:push",
 ]
 
 [tasks."backup:clean"]
@@ -272,10 +272,10 @@ run = [
   "if command -v crontab >/dev/null 2>&1; then crontab -l > $BACKUP_DIR/cron/cron || echo '# No crontab for this user' > $BACKUP_DIR/cron/cron; else echo '# crontab command not found on this system.' > $BACKUP_DIR/cron/cron; fi",
 ]
 
-[tasks."backup:dotfiles"]
-description = "Backup mise-managed dotfiles"
+[tasks."backup:push"]
+description = "Commit and push backup changes to remote"
 run = [
   "git add .",
-  "git diff --cached --quiet || git commit -m \"dotfiles - update $(date '+%B %e, %Y %I:%M %p')\"",
+  "git diff --cached --quiet || git commit -m \"backup - update $(date '+%B %e, %Y %I:%M %p')\"",
   "git push",
 ]

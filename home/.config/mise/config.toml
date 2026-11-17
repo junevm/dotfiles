@@ -18,8 +18,9 @@ alias = "update"
 description = "Do a full system upgrade"
 run = ["yes | shelly upgrade all --no-confirm"]
 
-[tasks.dotfiles-backup]
-description = "backup dotfiles"
+[tasks.backup]
+alias = "bk"
+description = "Backup system settings and dotfiles"
 run = [
   "echo 'backing up dotfiles...' && cd ~/.dotfiles && mise run backup",
 ]
@@ -135,9 +136,9 @@ alias = "crontab"
 description = "Edit crontab with micro"
 run = "EDITOR=micro crontab -e"
 
-[tasks.dotfiles-open]
-alias = "dotfiles"
-description = "open dotfiles directory in VSCode"
+[tasks.dotfiles]
+alias = "dots"
+description = "Open dotfiles in VS Code"
 run = ["code ~/.dotfiles"]
 
 [settings]
