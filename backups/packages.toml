@@ -269,7 +269,6 @@ flatpak = [
   "com.github.tchx84.Flatseal",
   "com.github.xournalpp.xournalpp",
   "com.mattjakeman.ExtensionManager",
-  "com.vixalien.sticky",
   "fr.free.Homebank",
   "io.anytype.anytype",
   "io.dbeaver.DBeaverCommunity",
@@ -285,6 +284,5 @@ flatpak = [
   "org.gnome.Papers",
   "org.gnome.SoundRecorder",
   "org.gnome.font-viewer",
-  "org.inkscape.Inkscape",
   "org.telegram.desktop",
 ]
