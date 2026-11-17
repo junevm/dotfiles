@@ -139,3 +139,11 @@ run = "EDITOR=micro crontab -e"
 alias = "dotfiles"
 description = "open dotfiles directory in VSCode"
 run = ["code ~/.dotfiles"]
+
+[settings]
+dotfiles.root = "~/.dotfiles"
+
+[dotfile_groups.home]
+root = "home"
+target = "~"
+mode = "symlink-each"
