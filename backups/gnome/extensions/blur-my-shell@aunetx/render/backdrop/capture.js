@@ -70,14 +70,33 @@ function viewCaptureGeometry(actor, view) {
     return geometryFromCorners(corners, view.get_framebuffer());
 }
 
-/// Like a window dimmed by GNOME Shell while it has an attached modal dialog.
-function hasOffscreenAncestor(actor) {
+/// Mirrors when Clutter paints an actor offscreen for its offscreen redirect. Its paint opacity is
+/// overridden to opaque while that happens, so the opacity is computed from its parent instead.
+function isRedirectedOffscreen(actor) {
+    const redirect = actor.offscreen_redirect;
+    if (redirect & (Clutter.OffscreenRedirect.ALWAYS | Clutter.OffscreenRedirect.ON_IDLE))
+        return true;
+    if (!(redirect & Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY))
+        return false;
+    const parentOpacity = actor.get_parent().get_paint_opacity();
+    return actor.opacity * parentOpacity < 255 * 255 && actor.has_overlaps();
+}
+
+function isPaintedOffscreen(actor) {
+    return isRedirectedOffscreen(actor) || actor.get_effects()
+        .some(effect => effect instanceof Clutter.OffscreenEffect && effect.enabled);
+}
+
+/// Like a window dimmed by GNOME Shell while it has an attached modal dialog, whose offscreen holds
+/// none of what is behind it. An offscreen around the windows too, like the grayscale of screen time
+/// limits, already holds what is behind, while the stage view only has the last frame.
+function isBackdropOutsideOffscreen(actor) {
+    let outermost = null;
     for (let ancestor = actor.get_parent(); ancestor; ancestor = ancestor.get_parent()) {
-        if (ancestor.get_effects()
-            .some(effect => effect instanceof Clutter.OffscreenEffect && effect.enabled))
-            return true;
+        if (isPaintedOffscreen(ancestor))
+            outermost = ancestor;
     }
-    return false;
+    return outermost !== null && !outermost.contains(global.window_group);
 }
 
 function geometryFromCorners(corners, framebuffer) {
@@ -287,7 +306,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         let view = painted_view.get_framebuffer() === sourceFramebuffer ? painted_view : null;
         const inClone = actor.is_in_clone_paint();
         let geometry;
-        if (!view && !inClone && hasOffscreenAncestor(actor)) {
+        if (!view && !inClone && isBackdropOutsideOffscreen(actor)) {
             // an ancestor is painted offscreen, so capture what is behind it from the stage view
             view = painted_view;
             sourceFramebuffer = view.get_framebuffer();

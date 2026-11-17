@@ -104,6 +104,16 @@
 .contrasted-panel .clock {
     margin: 0 !important;
 }
+
+/* keep the shell's colored screen recording and sharing indicators,
+   the button rules above replace the box-shadow that paints them */
+.contrasted-panel .panel-button.screen-recording-indicator {
+    box-shadow: inset 0 0 0 100px #c01c28;
+}
+
+.contrasted-panel .panel-button.screen-sharing-indicator {
+    box-shadow: inset 0 0 0 100px #ff7800;
+}
 /*** DOCKS ***/
 
 /*
@@ -788,7 +798,9 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .bms-popup-surface-transparent .modal-dialog,
 .bms-popup-surface-transparent .run-dialog,
 .bms-popup-surface-transparent .clipboard-dialog,
-.bms-popup-surface-transparent .screenshot-ui-panel {
+.bms-popup-surface-transparent .screenshot-ui-panel,
+.bms-popup-background-transparent .bms-popup-blur-target,
+.bms-popup-surface-transparent .bms-popup-blur-target {
     background: transparent !important;
     border-color: transparent;
 }
@@ -837,7 +849,9 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .bms-popup-surface-light .modal-dialog,
 .bms-popup-surface-light .run-dialog,
 .bms-popup-surface-light .clipboard-dialog,
-.bms-popup-surface-light .screenshot-ui-panel {
+.bms-popup-surface-light .screenshot-ui-panel,
+.bms-popup-background-light .bms-popup-blur-target,
+.bms-popup-surface-light .bms-popup-blur-target {
     background: rgba(255, 255, 255, 0.65) !important;
     border-color: rgba(0, 0, 0, 0.1);
 }
@@ -910,7 +924,9 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .bms-popup-surface-dark .message,
 .bms-popup-surface-dark .modal-dialog,
 .bms-popup-surface-dark .run-dialog,
-.bms-popup-surface-dark .clipboard-dialog {
+.bms-popup-surface-dark .clipboard-dialog,
+.bms-popup-background-dark .bms-popup-blur-target,
+.bms-popup-surface-dark .bms-popup-blur-target {
     background: rgba(30, 30, 33, 0.5) !important;
     border-color: rgba(255, 255, 255, 0.06);
 }
@@ -1541,6 +1557,18 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 
 .bms-popup-background-light .keyboard-key.shift-key-uppercase:hover {
   background-color: rgba(0, 0, 0, 0.28);
+}
+
+/* A surface whose descendants are blurred one by one has no background of its own. */
+
+.popup-menu-content.bms-popup-blur-parent,
+.popup-sub-menu.bms-popup-blur-parent,
+.candidate-popup-content.bms-popup-blur-parent,
+.quick-settings.bms-popup-blur-parent,
+.quick-toggle-menu.bms-popup-blur-parent {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
 }
 .bms-popup-background-transparent .message:second-in-stack,
 .bms-popup-surface-transparent .message:second-in-stack {
@@ -3055,6 +3083,19 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .bms-popup-background-dark .popup-menu-item:checked {
     background-color: rgba(255, 255, 255, 0.19) !important;
 }
+/* The styled backgrounds are made to be seen over a blur, this is for popups without one. */
+
+.bms-popup-background-transparent .bms-popup-unblurred,
+.bms-popup-surface-transparent .bms-popup-unblurred,
+.bms-popup-background-dark .bms-popup-unblurred,
+.bms-popup-surface-dark .bms-popup-unblurred {
+    background: #1e1e21 !important;
+}
+
+.bms-popup-background-light .bms-popup-unblurred,
+.bms-popup-surface-light .bms-popup-unblurred {
+    background: #fafafb !important;
+}
 /*** OVERVIEW ***/
 
 /*
@@ -3178,7 +3219,7 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .overview-components-transparent #appDisplay .app-folder,
 .overview-components-transparent #overviewGroup .overview-tile.app-folder,
 .overview-components-transparent #overviewGroup .app-folder {
-    background-color: rgba(0, 0, 0, 0) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
     border: none !important;
     border-color: transparent !important;
 }
@@ -3260,9 +3301,13 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 }
 
 .overview-components-light #overviewGroup .search-statusbox,
+.overview-components-light #overviewGroup .search-statusbox StIcon,
 .overview-components-light #overviewGroup .search-statustext {
-    /* The spinner and status text sit over the wallpaper, outside result cards. */
-    color: rgba(250, 250, 251, 0.8);
+    color: rgba(0, 0, 0, 0.65) !important;
+}
+
+.overview-components-light #overviewGroup .search-section .app-grid-running-dot {
+    background-color: rgba(0, 0, 0, 0.65) !important;
 }
 
 /* Text styling inside search section content */
@@ -3280,6 +3325,19 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 
 .overview-components-light #overviewGroup .list-search-result .list-search-result-description {
     color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Keep labels on app and system-action search tiles readable in light mode. */
+.overview-components-light #overviewGroup .search-section .overview-tile,
+.overview-components-light #overviewGroup .search-section .overview-tile StLabel,
+.overview-components-light #overviewGroup .search-section .grid-search-result,
+.overview-components-light #overviewGroup .search-section .grid-search-result StLabel {
+    color: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* The Overview app grid is inside apps-scroll-view; search tiles are not. */
+.overview-components-light #overviewGroup .apps-scroll-view .overview-tile StLabel {
+    color: rgba(0, 0, 0, 0.85) !important;
 }
 
 /* Hover and active states */
@@ -3366,6 +3424,30 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
     background-color: rgba(255, 255, 255, 0.25) !important;
 }
 
+/* Match the app-folder feedback levels for search-result interactions. */
+.overview-components-light #overviewGroup .search-section .overview-tile:hover,
+.overview-components-light #overviewGroup .search-section .overview-tile:focus,
+.overview-components-light #overviewGroup .search-section .overview-tile:selected,
+.overview-components-light #overviewGroup .search-section .overview-tile:highlighted,
+.overview-components-light #overviewGroup .search-section .grid-search-result:hover,
+.overview-components-light #overviewGroup .search-section .grid-search-result:focus,
+.overview-components-light #overviewGroup .search-section .grid-search-result:selected,
+.overview-components-light #overviewGroup .search-section .grid-search-result:highlighted {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.overview-components-light #overviewGroup .search-section .overview-tile:active,
+.overview-components-light #overviewGroup .search-section .overview-tile:drop,
+.overview-components-light #overviewGroup .search-section .overview-tile:focus:hover,
+.overview-components-light #overviewGroup .search-section .overview-tile:selected:hover,
+.overview-components-light #overviewGroup .search-section .overview-tile:highlighted:hover,
+.overview-components-light #overviewGroup .search-section .grid-search-result:active,
+.overview-components-light #overviewGroup .search-section .grid-search-result:focus:hover,
+.overview-components-light #overviewGroup .search-section .grid-search-result:selected:hover,
+.overview-components-light #overviewGroup .search-section .grid-search-result:highlighted:hover {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
 .overview-components-light #overviewGroup .page-navigation-arrow:active,
 .overview-components-light #overviewGroup .page-navigation-arrow:focus:hover {
     background-color: rgba(255, 255, 255, 0.9) !important;
@@ -3391,7 +3473,7 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .overview-components-light #appDisplay .app-folder,
 .overview-components-light #overviewGroup .overview-tile.app-folder,
 .overview-components-light #overviewGroup .app-folder {
-    background-color: rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(255, 255, 255, 0.58) !important;
     border: none !important;
     border-color: transparent !important;
 }
@@ -3404,7 +3486,7 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .overview-components-light #overviewGroup .overview-tile.app-folder StLabel,
 .overview-components-light #overviewGroup .app-folder,
 .overview-components-light #overviewGroup .app-folder StLabel {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: rgba(0, 0, 0, 0.85) !important;
 }
 
 .overview-components-light #appDisplay .overview-tile.app-folder:hover,
@@ -3415,14 +3497,23 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .overview-components-light #overviewGroup .overview-tile.app-folder:focus,
 .overview-components-light #overviewGroup .app-folder:hover,
 .overview-components-light #overviewGroup .app-folder:focus {
-    background-color: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.overview-components-light #appDisplay .overview-tile.app-folder:selected,
+.overview-components-light #appDisplay .overview-tile.app-folder:highlighted,
+.overview-components-light #overviewGroup .overview-tile.app-folder:selected,
+.overview-components-light #overviewGroup .overview-tile.app-folder:highlighted {
+    background-color: rgba(255, 255, 255, 0.78) !important;
 }
 
 .overview-components-light #appDisplay .overview-tile.app-folder:active,
 .overview-components-light #appDisplay .app-folder:active,
 .overview-components-light #overviewGroup .overview-tile.app-folder:active,
-.overview-components-light #overviewGroup .app-folder:active {
-    background-color: rgba(255, 255, 255, 0.19) !important;
+.overview-components-light #overviewGroup .app-folder:active,
+.overview-components-light #appDisplay .overview-tile.app-folder:drop,
+.overview-components-light #overviewGroup .overview-tile.app-folder:drop {
+    background-color: rgba(255, 255, 255, 0.9) !important;
 }
 
 /* remove the rectangular background from the dash */
@@ -3585,7 +3676,7 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .overview-components-dark #appDisplay .app-folder,
 .overview-components-dark #overviewGroup .overview-tile.app-folder,
 .overview-components-dark #overviewGroup .app-folder {
-    background-color: rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
     border: none !important;
     border-color: transparent !important;
 }
@@ -3633,6 +3724,25 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .overview-components-dark .multimonitor-dock .overview-tile:focus,
 .overview-components-dark .multimonitor-dock .overview-tile:active {
     background-color: transparent !important;
+}
+
+/* Folder drag previews are temporarily added directly to Main.uiGroup. */
+.overview-components-transparent > .overview-tile.app-folder {
+    color: rgba(255, 255, 255, 0.9) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: none !important;
+}
+
+.overview-components-light > .overview-tile.app-folder {
+    color: rgba(0, 0, 0, 0.85) !important;
+    background-color: rgba(255, 255, 255, 0.58) !important;
+    border: none !important;
+}
+
+.overview-components-dark > .overview-tile.app-folder {
+    color: rgba(255, 255, 255, 0.9) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: none !important;
 }
 /*** APPFOLDER DIALOG ***/
 
