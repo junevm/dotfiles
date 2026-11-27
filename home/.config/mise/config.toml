@@ -2,6 +2,10 @@
 "github:junevm/msifancontrol" = "latest"
 "github:junevm/cdns" = "latest"
 node = "lts"
+cmake = "latest"
+ninja = "latest"
+uv = "latest"
+meson = "latest"
 
 [tasks.system-stats]
 alias = "sys"
@@ -150,6 +154,7 @@ run = ["code ~/.dotfiles"]
 
 [settings]
 dotfiles.root = "~/.dotfiles"
+yes = true
 
 [dotfile_groups.home]
 root = "home"

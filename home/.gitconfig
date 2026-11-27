@@ -11,3 +11,10 @@
 	allowedSignersFile = /home/junevm/.ssh/allowed_signers
 [init]
 	defaultBranch = main
+
+[includeIf "gitdir:/home/junevm/Projects/gdk/"]
+	path = ~/.gitconfig-gitlab
+
+[maintenance]
+	repo = /home/junevm/Projects/gdk
+	repo = /home/junevm/Projects/gdk/gitlab
