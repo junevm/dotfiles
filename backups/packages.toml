@@ -238,6 +238,7 @@ standard = [
   "wget",
   "which",
   "wireplumber",
+  "wl-clipboard",
   "wpa_supplicant",
   "xdg-terminal-exec",
   "xdg-user-dirs",
