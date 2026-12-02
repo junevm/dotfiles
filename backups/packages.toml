@@ -256,6 +256,7 @@ aur = [
   "jenkins-cli",
   "nautilus-open-in-ptyxis",
   "runit-systemd",
+  "surge-bin",
   "ttf-google-sans",
   "visual-studio-code-bin",
 ]
