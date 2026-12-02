@@ -2,10 +2,13 @@
 "github:junevm/msifancontrol" = "latest"
 "github:junevm/cdns" = "latest"
 node = "lts"
+go = "latest"
 cmake = "latest"
 ninja = "latest"
 uv = "latest"
 meson = "latest"
+lazygit = "latest"
+tree-sitter = "latest"
 "npm:@fikrilal/agy-auth" = "latest"
 
 [tasks.system-stats]
@@ -161,3 +164,7 @@ yes = true
 root = "home"
 target = "~"
 mode = "symlink-each"
+
+[dotfiles."~/.config/nvim"]
+source = "nvim"
+mode = "symlink"

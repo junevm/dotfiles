@@ -7,6 +7,10 @@ root = "home"
 target = "~"
 mode = "symlink-each"
 
+[dotfiles."~/.config/nvim"]
+source = "nvim"
+mode = "symlink"
+
 [env]
 BACKUP_DIR = "backups"
 GIT_REMOTE_URL = "git@github.com:junevm/dotfiles.git"
@@ -92,6 +96,7 @@ run_step "restore:system:firewall" "restore:system:firewall"
 run_step "restore:desktop:state" "restore:desktop:state"
 run_step "restore:cron" "restore:cron"
 run_step "restore:dotfiles" "restore:dotfiles"
+run_step "restore:nvim" "restore:nvim"
 run_step "restore:cleanup" "restore:cleanup"
 
 log "INFO" "restore complete. Reboot to apply all changes."
@@ -126,6 +131,135 @@ run = ["sudo cachyos-rate-mirrors"]
 [tasks."restore:dotfiles"]
 description = "Apply mise-managed dotfiles"
 run = ["mise dot apply -f -y"]
+
+[tasks."restore:nvim"]
+description = "Bootstrap LazyVim plugins, Treesitter parsers, and Mason tools headlessly"
+run = """
+set -Eeuo pipefail
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+
+if ! command -v nvim >/dev/null 2>&1; then
+  if command -v pacman >/dev/null 2>&1; then
+    sudo pacman -S --needed --noconfirm neovim base-devel unzip tar
+  else
+    echo "nvim not found in PATH" >&2
+    exit 1
+  fi
+fi
+
+mise install -y
+
+LOCKFILE="$HOME/.config/nvim/lazy-lock.json"
+HAS_LOCK=0
+if [ -f "$LOCKFILE" ] && [ "$(wc -c < "$LOCKFILE")" -gt 10 ]; then
+  HAS_LOCK=1
+fi
+
+# Fresh lazy.nvim startup wipes lazy-lock.json between round-1 (LazyVim) and round-2 (plugins).
+# Bootstrap clones first, then restore the committed lockfile before running Lazy! restore.
+if [ "$HAS_LOCK" -eq 1 ] && [ ! -d "$HOME/.local/share/nvim/lazy/LazyVim" ]; then
+  TMP_LOCK="$(mktemp)"
+  cp "$LOCKFILE" "$TMP_LOCK"
+  nvim --headless +qa
+  cp "$TMP_LOCK" "$LOCKFILE"
+  rm -f "$TMP_LOCK"
+  rm -rf "$HOME/.cache/nvim"/tree-sitter-*-tmp
+fi
+
+nvim --headless -c 'lua
+  local lockfile = vim.fn.stdpath("config") .. "/lazy-lock.json"
+  local stat = vim.uv.fs_stat(lockfile)
+  if stat and stat.size > 10 then
+    require("lazy").restore({ wait = true, show = false })
+  else
+    require("lazy").sync({ wait = true, show = false })
+  end
+
+  vim.wait(10000, function() return false end, 500)
+
+  require("lazy").load({ plugins = { "nvim-treesitter" } })
+  local TS = require("nvim-treesitter")
+  local ts_opts = LazyVim.opts("nvim-treesitter")
+  local want_ts = ts_opts.ensure_installed or {}
+  local function missing_ts()
+    local inst = {}
+    for _, lang in ipairs(TS.get_installed("parsers")) do
+      inst[lang] = true
+    end
+    return vim.tbl_filter(function(l) return not inst[l] end, want_ts)
+  end
+
+  vim.wait(180000, function() return #missing_ts() == 0 end, 500)
+  local rem = missing_ts()
+  if #rem > 0 then
+    local t = TS.install(rem, { summary = true })
+    if t and t.wait then t:wait(180000) end
+  end
+  rem = missing_ts()
+  if #rem > 0 then
+    error("Missing TS parsers: " .. table.concat(rem, ", "))
+  end
+
+  require("lazy").load({ plugins = { "mason.nvim", "mason-lspconfig.nvim", "nvim-lspconfig" } })
+  local mr = require("mason-registry")
+  local refreshed = false
+  mr.refresh(function() refreshed = true end)
+  vim.wait(60000, function() return refreshed end, 100)
+
+  local mason_opts = LazyVim.opts("mason.nvim")
+  local tools = vim.deepcopy(mason_opts.ensure_installed or {})
+  local lsp_map = require("mason-lspconfig.mappings").get_mason_map().lspconfig_to_package
+  local lsp_opts = LazyVim.opts("nvim-lspconfig")
+  for server, sopts in pairs(lsp_opts.servers or {}) do
+    if sopts ~= false and (type(sopts) ~= "table" or (sopts.enabled ~= false and sopts.mason ~= false)) then
+      local pkg = lsp_map[server]
+      if pkg and not vim.tbl_contains(tools, pkg) then
+        table.insert(tools, pkg)
+      end
+    end
+  end
+
+  local pending = {}
+  local failed = {}
+  for _, name in ipairs(tools) do
+    local ok, p = pcall(mr.get_package, name)
+    if not ok then
+      table.insert(failed, name .. " (not in registry)")
+    elseif not p:is_installed() then
+      if not p:is_installing() then
+        p:install(nil, function(success)
+          if not success then
+            table.insert(failed, name)
+          end
+        end)
+      end
+      table.insert(pending, p)
+    end
+  end
+
+  if #pending > 0 then
+    local ok_wait = vim.wait(300000, function()
+      for _, p in ipairs(pending) do
+        if p:is_installing() or not p:is_installed() then
+          local is_failed = false
+          for _, f in ipairs(failed) do
+            if f == p.name then is_failed = true break end
+          end
+          if not is_failed then return false end
+        end
+      end
+      return true
+    end, 250)
+    if not ok_wait then
+      error("Timed out waiting for Mason packages")
+    end
+  end
+  if #failed > 0 then
+    error("Failed Mason packages: " .. table.concat(failed, ", "))
+  end
+  print("NVIM_RESTORE_OK tools=" .. #tools .. " parsers=" .. #TS.get_installed("parsers"))
+' +qa
+"""
 
 [tasks."restore:packages"]
 description = "Restore system, AUR, and Flatpak packages via Shelly, then debloat CachyOS"
