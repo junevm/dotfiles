@@ -156,6 +156,16 @@ alias = "dotfiles"
 description = "Open dotfiles in VS Code"
 run = ["code ~/.dotfiles"]
 
+[tasks.download-manager]
+alias = "surge"
+description = "Open Surge download manager TUI"
+run = "if surge server status >/dev/null 2>&1; then exec surge connect; else exec surge; fi"
+
+[tasks.shelly-tui]
+alias = "shelly"
+description = "Open Shelly package manager TUI"
+run = "exec shelly-tui"
+
 [settings]
 dotfiles.root = "~/.dotfiles"
 yes = true
