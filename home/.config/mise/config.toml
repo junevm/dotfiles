@@ -29,9 +29,7 @@ run = ["yes | shelly upgrade all --no-confirm"]
 [tasks."backup:dotfiles"]
 alias = "backup"
 description = "Backup system settings and dotfiles"
-run = [
-  "echo 'backing up dotfiles...' && cd ~/.dotfiles && mise run backup",
-]
+run = ["echo 'backing up dotfiles...' && cd ~/.dotfiles && mise run backup"]
 
 [tasks."restore:dotfiles"]
 alias = "restore"
@@ -159,7 +157,7 @@ run = ["code ~/.dotfiles"]
 [tasks.download-manager]
 alias = "surge"
 description = "Open Surge download manager TUI"
-run = "if surge server status >/dev/null 2>&1; then exec surge connect; else exec surge; fi"
+run = "exec surge"
 
 [tasks.shelly-tui]
 alias = "shelly"
