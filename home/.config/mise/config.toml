@@ -157,12 +157,12 @@ run = ["code ~/.dotfiles"]
 [tasks.download-manager]
 alias = "surge"
 description = "Open Surge download manager TUI"
-run = "exec surge"
+run = "surge"
 
 [tasks.shelly-tui]
 alias = "shelly"
 description = "Open Shelly package manager TUI"
-run = "exec shelly-tui"
+run = "shelly-tui"
 
 [settings]
 dotfiles.root = "~/.dotfiles"
