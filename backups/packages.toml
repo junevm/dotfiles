@@ -4,6 +4,7 @@ standard = [
   "alsa-plugins",
   "alsa-utils",
   "android-tools",
+  "antigravity-cli",
   "aria2",
   "awesome-terminal-fonts",
   "baobab",
@@ -70,6 +71,7 @@ standard = [
   "gamemode",
   "gamescope-session-cachyos",
   "gdm",
+  "ghostty",
   "git",
   "git-lfs",
   "github-cli",
@@ -185,7 +187,6 @@ standard = [
   "postgresql-libs",
   "power-profiles-daemon",
   "profile-sync-daemon",
-  "ptyxis",
   "pv",
   "python",
   "python-defusedxml",
@@ -248,7 +249,6 @@ standard = [
 ]
 
 aur = [
-  "antigravity-cli",
   "bibata-material-cursor-theme-bin",
   "envycontrol",
   "google-chrome",
@@ -269,7 +269,6 @@ flatpak = [
   "com.github.xournalpp.xournalpp",
   "com.mattjakeman.ExtensionManager",
   "com.prof18.feedflow",
-  "fr.free.Homebank",
   "io.anytype.anytype",
   "io.dbeaver.DBeaverCommunity",
   "io.github.IshuSinghSE.aurynk",

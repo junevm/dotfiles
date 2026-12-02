@@ -6,6 +6,7 @@ cmake = "latest"
 ninja = "latest"
 uv = "latest"
 meson = "latest"
+"npm:@fikrilal/agy-auth" = "latest"
 
 [tasks.system-stats]
 alias = "sys"
