@@ -246,7 +246,6 @@ standard = [
   "xdg-user-dirs",
   "xfsprogs",
   "xl2tpd",
-  "xterm",
 ]
 
 aur = [
@@ -255,6 +254,7 @@ aur = [
   "google-chrome",
   "jenkins-cli",
   "nautilus-open-in-ptyxis",
+  "rayburst",
   "runit-systemd",
   "surge-bin",
   "ttf-google-sans",
@@ -280,7 +280,6 @@ flatpak = [
   "net.ankiweb.Anki",
   "net.audiorelay.AudioRelay",
   "net.nokyan.Resources",
-  "org.freedownloadmanager.Manager",
   "org.gimp.GIMP",
   "org.gnome.Papers",
   "org.gnome.SoundRecorder",

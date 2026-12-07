@@ -151,8 +151,8 @@ run = "EDITOR=micro crontab -e"
 
 [tasks."open:dotfiles"]
 alias = "dotfiles"
-description = "Open dotfiles in VS Code"
-run = ["code ~/.dotfiles"]
+description = "Open dotfiles in neovim"
+run = ["nvim ~/.dotfiles"]
 
 [tasks.download-manager]
 alias = "surge"
