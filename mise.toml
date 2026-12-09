@@ -402,3 +402,7 @@ run = [
   "git diff --cached --quiet || git commit -m \"backup - update $(date '+%B %e, %Y %I:%M %p')\"",
   "git push",
 ]
+
+[tasks."feed"]
+description = "Open feed reader"
+run = ["eilmeldung"]

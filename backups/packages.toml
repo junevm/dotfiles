@@ -250,11 +250,11 @@ standard = [
 
 aur = [
   "bibata-material-cursor-theme-bin",
+  "eilmeldung-bin",
   "envycontrol",
   "google-chrome",
   "jenkins-cli",
   "nautilus-open-in-ptyxis",
-  "rayburst",
   "runit-systemd",
   "surge-bin",
   "ttf-google-sans",
