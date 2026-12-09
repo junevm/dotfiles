@@ -270,7 +270,6 @@ flatpak = [
   "com.github.tchx84.Flatseal",
   "com.github.xournalpp.xournalpp",
   "com.mattjakeman.ExtensionManager",
-  "com.prof18.feedflow",
   "io.anytype.anytype",
   "io.dbeaver.DBeaverCommunity",
   "io.github.IshuSinghSE.aurynk",

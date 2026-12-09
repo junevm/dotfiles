@@ -169,10 +169,10 @@ dotfiles.root = "~/.dotfiles"
 yes = true
 
 [dotfile_groups.home]
-root = "home"
+root = "~/.dotfiles/home"
 target = "~"
 mode = "symlink-each"
 
 [dotfiles."~/.config/nvim"]
-source = "nvim"
+source = "~/.dotfiles/nvim"
 mode = "symlink"
