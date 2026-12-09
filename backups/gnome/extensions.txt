@@ -1,5 +1,2 @@
 copyous@boerdereinar.dev
-gsconnect@andyholmes.github.io
-azwallpaper@azwallpaper.gitlab.com
-blur-my-shell@aunetx
 places-menu@gnome-shell-extensions.gcampax.github.com
