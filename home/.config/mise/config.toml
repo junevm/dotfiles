@@ -19,7 +19,7 @@ run = "btop --force-utf"
 [tasks.system-info]
 alias = "info"
 description = "Show system information with fastfetch"
-run = "fastfetch"
+run = "fastfetch -c all"
 
 [tasks.system-upgrade]
 alias = "update"

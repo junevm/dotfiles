@@ -249,16 +249,6 @@ standard = [
 ]
 
 aur = [
-  "bibata-material-cursor-theme-bin",
-  "eilmeldung-bin",
-  "envycontrol",
-  "google-chrome",
-  "jenkins-cli",
-  "nautilus-open-in-ptyxis",
-  "runit-systemd",
-  "surge-bin",
-  "ttf-google-sans",
-  "visual-studio-code-bin",
 ]
 
 flatpak = [
@@ -276,6 +266,7 @@ flatpak = [
   "io.github.diegopvlk.Cine",
   "io.github.flattool.Warehouse",
   "io.github.totoshko88.RustConn",
+  "md.obsidian.Obsidian",
   "net.ankiweb.Anki",
   "net.audiorelay.AudioRelay",
   "net.nokyan.Resources",
