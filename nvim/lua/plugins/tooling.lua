@@ -3,19 +3,8 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        bashls = {},
-      },
-    },
-  },
-  {
-    "mason-org/mason.nvim",
-    opts = {
-      ensure_installed = {
-        "bash-language-server",
-        "lua-language-server",
-        "shellcheck",
-        "shfmt",
-        "stylua",
+        -- Uses project-local node_modules/.bin/oxlint (e.g. avtoolz)
+        oxlint = { mason = false },
       },
     },
   },
@@ -23,10 +12,7 @@ return {
     "nvim-treesitter/nvim-treesitter",
     opts = {
       ensure_installed = {
-        "bash",
         "css",
-        "fish",
-        "html",
       },
     },
   },
