@@ -71,6 +71,7 @@ standard = [
   "gamemode",
   "gamescope-session-cachyos",
   "gdm",
+  "ghostty",
   "git",
   "git-lfs",
   "github-cli",
