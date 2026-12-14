@@ -188,7 +188,6 @@ standard = [
   "postgresql-libs",
   "power-profiles-daemon",
   "profile-sync-daemon",
-  "ptyxis",
   "pv",
   "python",
   "python-defusedxml",
@@ -284,5 +283,6 @@ flatpak = [
   "org.gnome.Papers",
   "org.gnome.SoundRecorder",
   "org.gnome.font-viewer",
+  "org.openshot.OpenShot",
   "org.telegram.desktop",
 ]

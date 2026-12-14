@@ -1,1 +1,8 @@
-/home/junevm/.dotfiles/home/.config/eilmeldung/local_rss_cache.json
+{
+  "version": 1,
+  "etags": {
+    "https://9to5linux.com/feed/atom": "\"a01a5999091999624f50b1465efb6cef-gzip\"",
+    "https://rss.slashdot.org/Slashdot/slashdot": "W/\"f8ab-66255f18c9bc5\""
+  },
+  "cache_control": {}
+}
