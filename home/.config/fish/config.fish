@@ -13,12 +13,12 @@ fish_add_path ~/go/bin
 fish_add_path ~/.local/bin
 
 # Environment variables
-set -gx CHROME_EXECUTABLE "/var/lib/flatpak/exports/bin/com.brave.Browser"
-set -gx GITLAB_DANGEROUSLY_SKIP_PERMISSIONS "1"
+set -gx CHROME_EXECUTABLE /usr/bin/brave
+set -gx GITLAB_DANGEROUSLY_SKIP_PERMISSIONS 1
 
 # Allow local docker containers to connect to X server
 if command -q xhost
-	xhost +local:docker &>/dev/null
+    xhost +local:docker &>/dev/null
 end
 
 # Initialize tools
@@ -26,7 +26,7 @@ starship init fish | source
 
 # activate mise
 if status is-interactive
-  mise activate fish | source
+    mise activate fish | source
 else
-  mise activate fish --shims | source
+    mise activate fish --shims | source
 end

@@ -10,6 +10,7 @@ meson = "latest"
 lazygit = "latest"
 tree-sitter = "latest"
 "npm:@fikrilal/agy-auth" = "latest"
+"npm:cf" = "latest"
 
 [tasks.system-stats]
 alias = "sys"
